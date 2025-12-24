@@ -1,0 +1,55 @@
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat', sans-serif; text-transform:uppercase; letter-spacing:1.5px;}
+body {overflow:hidden; background:#001f3f;}
+
+/* Music button */
+#playMusic {
+  position: absolute; top:10px; left:10px; z-index:1000;
+  padding:10px 20px; font-size:1em; border:none; border-radius:10px;
+  background:gold; color:#000; cursor:pointer;
+}
+
+/* Slides */
+.slide {
+  position:absolute; top:0; left:0; width:100vw; height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; opacity:0; pointer-events:none; transition:opacity 2.5s ease;
+}
+
+.slide.active {opacity:1; pointer-events:auto;}
+
+h1,h2 {font-family:'Playfair Display', serif; letter-spacing:3px;}
+p {letter-spacing:1.8px; text-shadow:2px 2px 8px black;}
+
+/* Slide 1 Tree */
+.tree {position:absolute; bottom:60px; width:180px; height:260px; display:flex; flex-direction:column; align-items:center;}
+.star {width:32px;height:32px;background:gold;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); margin-bottom:-10px; animation:glow 1.5s infinite alternate;}
+@keyframes glow {from{box-shadow:0 0 10px gold;} to{box-shadow:0 0 25px gold;}}
+.tree-layer {width:160px;height:60px;background:#0b6623;border-radius:50%;margin-top:-25px;position:relative;}
+.tree-layer:nth-child(2){width:140px;} .tree-layer:nth-child(3){width:120px;} .tree-layer:nth-child(4){width:100px;}
+.tree-layer::before,.tree-layer::after{content:"🎄"; position:absolute; font-size:20px;}
+.tree-layer::before{left:20px;top:15px;} .tree-layer::after{right:20px;top:20px;}
+.trunk {width:40px;height:45px;background:#7b4a12;border-radius:10px;margin-top:-10px;}
+
+/* Slide 2 Snow & Hearts */
+.slide2 {background:linear-gradient(to bottom,#001f3f,#003366); color:white; padding:40px;}
+.snow span {position:absolute; top:-10px; width:8px; height:8px; background:white; border-radius:50%; opacity:0.8; animation:fall linear infinite;}
+@keyframes fall {to{transform:translateY(110vh);}}
+.hearts span {position:absolute; bottom:-20px; font-size:28px; animation:floatUp 8s infinite;}
+@keyframes floatUp {to{transform:translateY(-120vh);opacity:0;}}
+.message-box {max-width:700px; font-size:1.8em; line-height:1.8em; text-align:center; z-index:2;}
+
+/* Slide 3 Card & Santa */
+.slide3 {background:#fff3e0; flex-direction:column; align-items:center; justify-content:center;}
+.card {background:white; padding:40px; border-radius:20px; text-align:center; max-width:600px; box-shadow:0 10px 30px rgba(0,0,0,0.3); font-size:1.6em;}
+.santa-move {width:160px; position:absolute; bottom:30px; left:-200px; animation:santaRide 10s linear infinite;}
+@keyframes santaRide {from{left:-200px;} to{left:110%;}}
+
+/* Slide 4 Final */
+.slide4 {background:#c40000; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:white;}
+.santa-center {width:240px; margin-bottom:40px;}
+.final-message {font-size:2em; line-height:1.9em; max-width:700px;}
+
+/* Text fade-in */
+.slide h1,.slide h2,.slide p,.slide .message-box,.slide .card,.slide .final-message {opacity:0; animation:fadeText 2.5s ease forwards;}
+@keyframes fadeText {from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+.slide p span {display:inline-block; opacity:0; animation:fadeText 2.5s ease forwards;}
